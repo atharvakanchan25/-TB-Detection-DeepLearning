@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Analyze X-ray — TB Detection AI{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+
+      <h2 class="fw-bold mb-1"><i class="fas fa-upload text-primary me-2"></i>Upload Chest X-ray</h2>
+      <p class="text-muted mb-4">Supported formats: PNG · JPG · JPEG &nbsp;|&nbsp; Max size: 10 MB</p>
+
+      <div class="card shadow-sm p-4 mb-4">
+        <form id="uploadForm" method="POST" enctype="multipart/form-data">
+
+          <!-- Drop zone -->
+          <div class="drop-zone mb-3" id="dropZone">
+            <i class="fas fa-cloud-upload-alt fa-3x text-primary mb-2"></i>
+            <p class="mb-1 fw-semibold">Drag &amp; drop your X-ray here</p>
+            <p class="small text-muted mb-3">or click to browse</p>
+            <input type="file" id="fileInput" name="file" accept=".png,.jpg,.jpeg" class="d-none" required />
+            <button type="button" class="btn btn-outline-primary btn-sm px-4"
+                    onclick="document.getElementById('fileInput').click()">
+              Browse File
+            </button>
+          </div>
+
+          <!-- Preview -->
+          <div id="previewWrap" class="text-center mb-3 d-none">
+            <img id="previewImg" src="" alt="Preview"
+                 class="img-fluid rounded shadow-sm" style="max-height:280px" />
+            <p id="fileName" class="small text-muted mt-2"></p>
+          </div>
+
+          <!-- Submit -->
+          <div class="d-grid">
+            <button type="submit" id="submitBtn" class="btn btn-primary btn-lg">
+              <i class="fas fa-brain me-2"></i>Run Analysis
+            </button>
+          </div>
+
+          <!-- Spinner -->
+          <div id="spinner" class="text-center mt-3 d-none">
+            <div class="spinner-border text-primary"></div>
+            <p class="small text-muted mt-2">Running AI analysis — please wait…</p>
+          </div>
+        </form>
+      </div>
+
+      <!-- Info cards -->
+      <div class="row g-3">
+        <div class="col-sm-6">
+          <div class="card p-3 h-100">
+            <h6 class="fw-semibold text-success mb-2">
+              <i class="fas fa-circle-check me-1"></i>Best Practices
+            </h6>
+            <ul class="small text-muted mb-0 ps-3">
+              <li>High-quality, clear X-ray image</li>
+              <li>Standard PA (posterior-anterior) view</li>
+              <li>Good contrast and brightness</li>
+              <li>Avoid heavily compressed files</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-sm-6">
+          <div class="card p-3 h-100">
+            <h6 class="fw-semibold text-warning mb-2">
+              <i class="fas fa-triangle-exclamation me-1"></i>Limitations
+            </h6>
+            <ul class="small text-muted mb-0 ps-3">
+              <li>Research tool — not for clinical use</li>
+              <li>Requires medical professional review</li>
+              <li>False positives / negatives possible</li>
+              <li>Not a substitute for lab tests</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

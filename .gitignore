@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.env
+models/*.h5
+*.egg-info/
+.DS_Store
+Thumbs.db
+
+# Dataset (too large for GitHub)
+TB_Chest_Radiography_Database/
+
+# Uploaded images
+app/static/uploads/

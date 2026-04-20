@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+{% block title %}Results — TB Detection AI{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+  <!-- Header row -->
+  <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <h2 class="fw-bold mb-0">
+      <i class="fas fa-chart-bar text-primary me-2"></i>Analysis Results
+    </h2>
+    <a href="{{ url_for('main.analyze') }}" class="btn btn-outline-primary">
+      <i class="fas fa-redo me-1"></i>Analyze Another
+    </a>
+  </div>
+
+  <!-- Verdict banner -->
+  {% if result.prediction == 'TB Detected' %}
+  <div class="alert alert-danger d-flex align-items-center gap-3 mb-4" role="alert">
+    <i class="fas fa-circle-exclamation fa-2x flex-shrink-0"></i>
+    <div>
+      <strong class="fs-5">TB Indicators Detected</strong><br>
+      <span class="small">
+        The model found potential tuberculosis markers with
+        <strong>{{ "%.1f"|format(result.tb_probability * 100) }}%</strong> probability.
+        Seek immediate medical consultation.
+      </span>
+    </div>
+  </div>
+  {% else %}
+  <div class="alert alert-success d-flex align-items-center gap-3 mb-4" role="alert">
+    <i class="fas fa-circle-check fa-2x flex-shrink-0"></i>
+    <div>
+      <strong class="fs-5">No TB Indicators Detected</strong><br>
+      <span class="small">
+        The model found no significant TB markers
+        (<strong>{{ "%.1f"|format(result.normal_probability * 100) }}%</strong> normal probability).
+        Continue regular health monitoring.
+      </span>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Stats + image row -->
+  <div class="row g-4 mb-4">
+
+    <!-- Original image -->
+    <div class="col-lg-4">
+      <div class="card h-100">
+        <div class="card-header fw-semibold">
+          <i class="fas fa-image me-1"></i>Uploaded X-ray
+        </div>
+        <div class="card-body text-center">
+          <img src="data:image/png;base64,{{ img_data }}"
+               alt="X-ray" class="img-fluid rounded" style="max-height:260px" />
+          <p class="small text-muted mt-2 mb-0">{{ timestamp }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Metrics -->
+    <div class="col-lg-8">
+      <div class="card h-100">
+        <div class="card-header fw-semibold
+          {% if result.prediction == 'TB Detected' %}bg-danger text-white{% else %}bg-success text-white{% endif %}">
+          <i class="fas fa-stethoscope me-1"></i>{{ result.prediction }}
+        </div>
+        <div class="card-body">
+          <div class="row g-3 mb-3">
+            <!-- TB probability -->
+            <div class="col-sm-4">
+              <div class="metric-card">
+                <div class="metric-icon {% if result.tb_probability > 0.5 %}text-danger{% else %}text-success{% endif %}">
+                  <i class="fas fa-percent"></i>
+                </div>
+                <div>
+                  <div class="fs-4 fw-bold">{{ "%.1f"|format(result.tb_probability * 100) }}%</div>
+                  <div class="small text-muted">TB Probability</div>
+                </div>
+              </div>
+            </div>
+            <!-- Confidence -->
+            <div class="col-sm-4">
+              <div class="metric-card">
+                <div class="metric-icon text-info">
+                  <i class="fas fa-gauge-high"></i>
+                </div>
+                <div>
+                  <div class="fs-4 fw-bold">{{ "%.1f"|format(result.confidence * 100) }}%</div>
+                  <div class="small text-muted">Confidence</div>
+                </div>
+              </div>
+            </div>
+            <!-- Risk level -->
+            <div class="col-sm-4">
+              <div class="metric-card">
+                <div class="metric-icon
+                  {% if result.risk_level == 'High' %}text-danger
+                  {% elif result.risk_level == 'Medium' %}text-warning
+                  {% else %}text-success{% endif %}">
+                  <i class="fas fa-thermometer-half"></i>
+                </div>
+                <div>
+                  <div class="fs-4 fw-bold">{{ result.risk_level }}</div>
+                  <div class="small text-muted">Risk Level</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Progress bars -->
+          <p class="small fw-semibold mb-1">TB Probability</p>
+          <div class="progress mb-2" style="height:10px">
+            <div class="progress-bar {% if result.tb_probability > 0.5 %}bg-danger{% else %}bg-success{% endif %}"
+                 role="progressbar"
+                 style="width:{{ result.tb_probability * 100 }}%"></div>
+          </div>
+          <p class="small fw-semibold mb-1">Normal Probability</p>
+          <div class="progress" style="height:10px">
+            <div class="progress-bar bg-success"
+                 role="progressbar"
+                 style="width:{{ result.normal_probability * 100 }}%"></div>
+          </div>
+
+          <hr class="my-3" />
+          <p class="small text-muted mb-0">
+            <i class="fas fa-triangle-exclamation text-warning me-1"></i>
+            <strong>Reminder:</strong> This is a research AI tool. All results must be reviewed
+            by a qualified medical professional before any clinical decision is made.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Visualisation -->
+  <div class="card mb-4">
+    <div class="card-header fw-semibold">
+      <i class="fas fa-chart-area me-1"></i>AI Visualisation — Segmentation &amp; Probability
+    </div>
+    <div class="card-body text-center p-2">
+      <img src="data:image/png;base64,{{ plot_data }}"
+           alt="Visualisation" class="img-fluid rounded" />
+    </div>
+  </div>
+
+  <!-- Next steps -->
+  <div class="row g-3">
+    <div class="col-md-6">
+      <div class="card border-info h-100">
+        <div class="card-header bg-info text-white fw-semibold">
+          <i class="fas fa-list-check me-1"></i>Recommended Next Steps
+        </div>
+        <div class="card-body">
+          <ul class="small mb-0">
+            {% if result.prediction == 'TB Detected' %}
+            <li>Consult a pulmonologist or TB specialist immediately</li>
+            <li>Request sputum culture and PCR tests</li>
+            <li>Follow local TB screening and isolation protocols</li>
+            <li>Notify close contacts if symptomatic</li>
+            {% else %}
+            <li>Continue regular health monitoring</li>
+            <li>Consult a doctor if respiratory symptoms persist</li>
+            <li>Follow standard preventive healthcare guidelines</li>
+            <li>Seek medical advice for any concerns</li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card border-warning h-100">
+        <div class="card-header bg-warning text-dark fw-semibold">
+          <i class="fas fa-triangle-exclamation me-1"></i>Important Reminders
+        </div>
+        <div class="card-body">
+          <ul class="small mb-0">
+            <li>This is a research AI system, not a medical device</li>
+            <li>Results are not a substitute for professional diagnosis</li>
+            <li>AI models can produce false positives or negatives</li>
+            <li>Always seek qualified medical professional consultation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

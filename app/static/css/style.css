@@ -1,0 +1,149 @@
+/* ── Design tokens ─────────────────────────────────────────────────────── */
+:root {
+  --bg:        #0f172a;
+  --surface:   #1e293b;
+  --border:    #334155;
+  --text:      #e2e8f0;
+  --muted:     #94a3b8;
+  --primary:   #3b82f6;
+  --success:   #22c55e;
+  --danger:    #ef4444;
+  --warning:   #f59e0b;
+  --info:      #38bdf8;
+  --radius:    12px;
+  --shadow:    0 4px 24px rgba(0,0,0,.4);
+}
+
+/* ── Base ───────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Navbar ─────────────────────────────────────────────────────────────── */
+.navbar {
+  background: rgba(15,23,42,.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.navbar-brand { font-size: 1.25rem; letter-spacing: -.3px; }
+.nav-link { color: var(--muted) !important; transition: color .2s; }
+.nav-link:hover, .nav-link.active { color: var(--text) !important; }
+
+/* ── Hero ───────────────────────────────────────────────────────────────── */
+.hero {
+  min-height: 88vh;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(59,130,246,.18) 0%, transparent 70%),
+    var(--bg);
+  padding: 5rem 1rem;
+}
+
+/* ── Cards ──────────────────────────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  color: var(--text);
+}
+.card-header {
+  background: rgba(255,255,255,.04);
+  border-bottom: 1px solid var(--border);
+  border-radius: var(--radius) var(--radius) 0 0 !important;
+  padding: .75rem 1.25rem;
+}
+.feature-card { transition: transform .25s, box-shadow .25s; }
+.feature-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(0,0,0,.5); }
+
+/* ── Drop zone ──────────────────────────────────────────────────────────── */
+.drop-zone {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 2.5rem 1rem;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+.drop-zone:hover, .drop-zone.drag-over {
+  border-color: var(--primary);
+  background: rgba(59,130,246,.06);
+}
+
+/* ── Metric cards ───────────────────────────────────────────────────────── */
+.metric-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: .9rem 1rem;
+}
+.metric-icon { font-size: 1.8rem; width: 2.5rem; text-align: center; }
+
+/* ── Step circle ────────────────────────────────────────────────────────── */
+.step-circle {
+  width: 40px; height: 40px;
+  line-height: 40px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  font-size: .95rem;
+  text-align: center;
+}
+
+/* ── Buttons ────────────────────────────────────────────────────────────── */
+.btn { border-radius: 8px; font-weight: 500; transition: all .2s; }
+.btn:hover { transform: translateY(-1px); }
+.btn-primary  { background: var(--primary); border-color: var(--primary); }
+.btn-primary:hover { background: #2563eb; border-color: #2563eb; }
+
+/* ── Alerts ─────────────────────────────────────────────────────────────── */
+.alert { border-radius: var(--radius); border: none; }
+.alert-danger  { background: rgba(239,68,68,.15);  color: #fca5a5; }
+.alert-success { background: rgba(34,197,94,.15);  color: #86efac; }
+.alert-warning { background: rgba(245,158,11,.15); color: #fcd34d; }
+.alert-info    { background: rgba(56,189,248,.15); color: #7dd3fc; }
+
+/* ── Progress ───────────────────────────────────────────────────────────── */
+.progress { background: var(--border); border-radius: 99px; }
+
+/* ── Form controls ──────────────────────────────────────────────────────── */
+.form-control, .form-select {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+}
+.form-control:focus, .form-select:focus {
+  background: var(--surface);
+  border-color: var(--primary);
+  color: var(--text);
+  box-shadow: 0 0 0 3px rgba(59,130,246,.25);
+}
+
+/* ── Footer ─────────────────────────────────────────────────────────────── */
+.footer {
+  background: rgba(15,23,42,.9);
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 576px) {
+  .hero { min-height: auto; padding: 3rem 1rem; }
+  .display-4 { font-size: 2rem; }
+}

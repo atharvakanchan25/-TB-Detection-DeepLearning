@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}TB Detection AI — Home{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="hero d-flex align-items-center">
+  <div class="container text-center">
+    <span class="badge bg-info text-dark mb-3 px-3 py-2 rounded-pill">
+      <i class="fas fa-flask me-1"></i>Research Project
+    </span>
+    <h1 class="display-4 fw-bold text-white mb-3">
+      AI-Powered<br>Tuberculosis Detection
+    </h1>
+    <p class="lead text-light opacity-75 mb-5 mx-auto" style="max-width:600px">
+      Two-stage deep learning pipeline — U-Net lung segmentation followed by
+      DenseNet121 classification — for chest X-ray analysis.
+    </p>
+    <div class="d-flex gap-3 justify-content-center flex-wrap">
+      <a href="{{ url_for('main.analyze') }}" class="btn btn-primary btn-lg px-5">
+        <i class="fas fa-upload me-2"></i>Analyze X-ray
+      </a>
+      <a href="{{ url_for('main.about') }}" class="btn btn-outline-light btn-lg px-5">
+        <i class="fas fa-circle-info me-2"></i>Learn More
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Disclaimer banner -->
+<div class="container mt-4">
+  <div class="alert alert-danger d-flex gap-3 align-items-start" role="alert">
+    <i class="fas fa-triangle-exclamation fa-lg mt-1 flex-shrink-0"></i>
+    <div>
+      <strong>Medical Disclaimer:</strong> This tool is strictly for research and educational use.
+      It is <strong>not</strong> a certified medical device. Results must never replace professional
+      medical diagnosis. Always consult a qualified physician.
+    </div>
+  </div>
+</div>
+
+<!-- Feature cards -->
+<section class="container py-5">
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card feature-card h-100 text-center p-4">
+        <i class="fas fa-brain fa-3x text-primary mb-3"></i>
+        <h5 class="fw-bold">Two-Stage AI Pipeline</h5>
+        <p class="text-muted small">
+          U-Net isolates lung regions; DenseNet121 classifies TB indicators
+          on the segmented area for higher precision.
+        </p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card feature-card h-100 text-center p-4">
+        <i class="fas fa-chart-line fa-3x text-success mb-3"></i>
+        <h5 class="fw-bold">Balanced Training</h5>
+        <p class="text-muted small">
+          Class-weighted loss and 5-fold cross-validation address the
+          5:1 Normal-to-TB imbalance for reliable predictions.
+        </p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card feature-card h-100 text-center p-4">
+        <i class="fas fa-eye fa-3x text-info mb-3"></i>
+        <h5 class="fw-bold">Visual Explainability</h5>
+        <p class="text-muted small">
+          Segmentation overlay and probability charts make every
+          prediction transparent and interpretable.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="container pb-5">
+  <div class="card p-4">
+    <h4 class="fw-bold mb-4 text-center">How It Works</h4>
+    <div class="row text-center g-3">
+      {% for step, icon, title, desc in [
+        ('1','upload','Upload X-ray','Select a chest X-ray in PNG / JPG format'),
+        ('2','cut','Lung Segmentation','U-Net isolates the lung region'),
+        ('3','stethoscope','TB Classification','DenseNet121 analyses for TB markers'),
+        ('4','chart-bar','Results','Probability score, risk level & visual overlay'),
+      ] %}
+      <div class="col-6 col-md-3">
+        <div class="step-circle mx-auto mb-2">{{ step }}</div>
+        <i class="fas fa-{{ icon }} text-primary mb-1"></i>
+        <h6 class="fw-semibold mb-1">{{ title }}</h6>
+        <p class="small text-muted mb-0">{{ desc }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

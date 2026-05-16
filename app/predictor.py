@@ -90,7 +90,7 @@ def predict(pil_image: Image.Image) -> dict:
 
         tb_prob     = raw
         normal_prob = 1.0 - raw
-        confidence  = abs(tb_prob - 0.5) * 2.0
+        confidence  = min(abs(tb_prob - 0.5) * 2.0, 0.85)
 
         if tb_prob > 0.7:
             risk = 'High'

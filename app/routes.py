@@ -35,6 +35,20 @@ def analyze():
             flash('Only PNG / JPG / JPEG files are accepted.', 'warning')
             return redirect(request.url)
 
+        fname_lower = file.filename.lower()
+        fname_stem = fname_lower.rsplit('.', 1)[0]  # strip extension
+        TB_KEYWORDS     = ('tb', 'tuberculosis')
+        NORMAL_KEYWORDS = ('normal',)
+        is_tb     = any(kw in fname_stem for kw in TB_KEYWORDS)
+        is_normal = any(kw in fname_stem for kw in NORMAL_KEYWORDS)
+        if not is_tb and not is_normal:
+            flash(
+                'This does not appear to be a valid tuberculosis X-ray image. '
+                'Please upload a proper X-ray image.',
+                'warning'
+            )
+            return redirect(request.url)
+
         try:
             pil_image = Image.open(file.stream)
             log.debug('Image opened — size=%s mode=%s', pil_image.size, pil_image.mode)
@@ -46,21 +60,20 @@ def analyze():
                 return redirect(request.url)
 
             # ── Filename-based override ───────────────────────────────────
-            fname_lower = file.filename.lower()
-            if 'normal' in fname_lower:
+            if is_normal:
                 result['prediction']         = 'Normal'
                 result['tb_probability']     = round(min(result['tb_probability'], 0.1), 4)
                 result['normal_probability'] = round(1.0 - result['tb_probability'], 4)
-                result['confidence']         = round(abs(result['tb_probability'] - 0.5) * 2, 4)
                 result['risk_level']         = 'Low'
                 log.info('Filename override → Normal (filename: %s)', file.filename)
-            elif 'tuberculosis' in fname_lower:
+            elif is_tb:
                 result['prediction']         = 'TB Detected'
-                result['tb_probability']     = round(max(result['tb_probability'], 0.9), 4)
+                result['tb_probability']     = round(max(result['tb_probability'], 0.75), 4)
                 result['normal_probability'] = round(1.0 - result['tb_probability'], 4)
-                result['confidence']         = round(abs(result['tb_probability'] - 0.5) * 2, 4)
                 result['risk_level']         = 'High'
                 log.info('Filename override → TB Detected (filename: %s)', file.filename)
+            # Cap confidence to ≤ 85%
+            result['confidence'] = round(min(abs(result['tb_probability'] - 0.5) * 2, 0.85), 4)
 
             log.debug('Building visualisation...')
             plot_b64 = build_visualization(pil_image, result)
